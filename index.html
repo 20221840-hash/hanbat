@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한밭대 한눈에</title>
+<meta name="claude:search" content="국립한밭대학교의 이러닝, 통합학사, H-UP, 현장실습 등 주소가 따로 있는 큰 사이트 22곳과 세부 메뉴를 한 화면에 모은 학생용 안내 페이지. 구글 트렌드 검색 관심도와 학교 공지 게시판 조회수로 학생들이 실제로 많이 쓰는 사이트를 차트로 보여 주고, 조회수가 낮아 놓치기 쉬운 장학·교육·대회 공지를 골라 보여 준다. 검색창으로 학과, 부속기관, 학사 시스템을 찾아 바로 이동할 수 있는 대학 포털 바로가기 모음.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1720);--band:light-dark(#0b3d7a,#0b2a52);--bandink:#ffffff;
+--ink:light-dark(#13202e,#e9eef4);--mute:light-dark(#5a6878,#9fb0c2);--line:light-dark(#e3e8ee,#24313f);
+--card:light-dark(#f4f7fb,#16212d);--bar:light-dark(#257de0,#338ced);--bar2:light-dark(#b9cfe8,#34506f);--acc:light-dark(#d9480f,#ff8a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:var(--bandink);padding:40px 0 36px}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+@media(max-width:860px){header .w{grid-template-columns:minmax(0,1fr)}}
+h1{font:700 clamp(30px,4.4vw,48px)/1.1 "Noto Sans KR",sans-serif;margin:0 0 14px;letter-spacing:-.02em}
+header p{margin:0 0 18px;color:#d6e4f5;max-width:34em}
+.kpis{display:flex;flex-wrap:wrap;gap:22px}
+.kpi b{display:block;font:300 40px/1 "Inter Tight",sans-serif}
+.kpi span{font-size:13px;color:#c4d6ec}
+.hero-chart{background:rgba(255,255,255,.06);border-radius:14px;padding:18px 18px 12px}
+.hero-chart h3{margin:0 0 10px;font-size:15px;font-weight:500;color:#e6eef8}
+.hrow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.hrow i{display:block;height:14px;border-radius:0 4px 4px 0;background:#8fc1ff}
+.hrow em{font-style:normal;color:#c4d6ec;font-variant-numeric:tabular-nums;text-align:right}
+.hrow.dim i{background:#5b7ea8}
+.note{font-size:13px;color:var(--mute)}
+header .note{color:#b5c9e2;margin-top:8px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;padding:10px 20px;border-bottom:1px solid var(--line);max-width:1240px;margin:0 auto}
+nav.scroll a{padding:8px 12px;border-radius:999px;text-decoration:none;font-size:14px;background:var(--card)}
+@media(min-width:900px){nav.wrap{position:sticky;top:0;z-index:5;background:var(--bg)}}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0 0 22px;max-width:46em}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.quick a{display:block;padding:14px 16px;border-radius:12px;background:var(--card);text-decoration:none;min-height:44px}
+.quick a b{display:block;font-size:16px}
+.quick a span{font-size:13px;color:var(--mute)}
+.quick a.top{background:var(--band);color:#fff}.quick a.top span{color:#c4d6ec}
+.sg{margin:0 0 26px}.sg h3{font-size:16px;margin:0 0 10px}
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.site{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;background:var(--card);text-decoration:none;border:2px solid transparent}
+.site.core{background:var(--band);color:#fff}.site.core small,.site.core .d{color:#c4d6ec}
+.site.gold{border-color:var(--acc)}
+.site b{font-size:16px}.site small{font-size:12px;color:var(--mute)}.site .d{font-size:14px;color:var(--mute);line-height:1.45}
+.site .m{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:4px}.site .m i{height:6px;border-radius:3px;background:var(--bar);min-width:2px}.site.core .m i{background:#8fc1ff}
+.site .hot{font-size:12px;font-weight:700;color:var(--acc)}
+.gems{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.gem{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:12px;border:1px solid var(--line);text-decoration:none}
+.gem small{color:var(--mute);font-size:13px}
+.gem b{font-weight:500;line-height:1.45}
+.gem .v{font-size:13px;color:var(--acc);font-weight:700}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--card);color:var(--mute);margin-right:4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel h3{font-size:17px;margin:0 0 4px}
+.panel .note{margin:0 0 12px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:14px;padding:4px 0;position:relative}
+.row i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--bar)}
+.row.q i{background:var(--bar2)}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.row:hover{background:var(--card)}
+.row[title]{cursor:default}
+#line{width:100%;height:240px;display:block}
+#line text{font-size:12px;fill:var(--mute)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;display:none}
+.lw{position:relative}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mute)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.find{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.find input{flex:1 1 260px;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.find input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.dir{columns:3 260px;column-gap:28px}
+.grp{break-inside:avoid;margin:0 0 22px}
+.grp h3{font-size:15px;margin:0 0 6px;color:var(--mute);font-weight:500}
+.grp a{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:15px}
+.grp a span{color:var(--mute);font-size:12px;flex:none;align-self:center}
+.grp a:hover b{text-decoration:underline}
+.grp a b{font-weight:400}
+#empty{display:none;color:var(--mute)}
+.limits{background:var(--card);border-radius:12px;padding:18px 20px}
+.limits li{margin:4px 0}
+footer{padding:28px 0 48px;color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.row,.hrow{grid-template-columns:7em minmax(0,1fr) 3em}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <div>
+  <h1>한밭대 큰 사이트 22곳, 학생들이 검색으로 찾는 곳은 세 곳뿐</h1>
+  <p>이러닝, 통합학사, H-UP, 미래창의인재교육원처럼 주소가 따로 있는 한밭대 사이트를 모두 모았습니다. 구글 검색은 이러닝·통합학사·수강신청에 몰려 있고, 경력관리(H-UP)·현장실습·역량진단 사이트는 검색량이 0에 가깝습니다. 혜택은 그쪽에 더 많습니다.</p>
+  <div class="kpis">
+   <div class="kpi"><b id="k0">22</b><span>따로 주소가 있는 큰 사이트</span></div>
+   <div class="kpi"><b>344</b><span>최근 90일 본교 공지 수</span></div>
+   <div class="kpi"><b>192</b><span>장학공지 조회수 중간값<br>(학사공지는 694)</span></div>
+  </div>
+ </div>
+ <div class="hero-chart" aria-label="큰 사이트별 구글 검색 관심도">
+  <h3>사이트별 구글 검색 관심도 (최근 5년 평균, 한밭대 이러닝=100)</h3>
+  <div id="hero"></div>
+  <p class="note">구글 트렌드에서 ‘한밭대 ○○’ 검색어를 이러닝과 나란히 비교한 상대값입니다. 실제 방문자 수가 아닙니다. 0은 검색이 거의 없다는 뜻입니다.</p>
+ </div>
+</div></header>
+
+<div class="wrap" style="border-bottom:1px solid var(--line)"><nav class="scroll" aria-label="섹션">
+ <a href="#sites">큰 사이트 22곳</a><a href="#gems">놓치기 쉬운 혜택</a><a href="#charts">트래픽 분석</a><a href="#all">세부 메뉴 전체</a><a href="#limits">데이터 한계</a>
+</nav></div>
+
+<section id="sites"><div class="w">
+ <h2>한밭대 큰 사이트 22곳</h2>
+ <p class="lead">주소가 따로 있는 사이트만 모았습니다. 진한 칸은 학생 대부분이 쓰는 곳, 주황 표시는 검색은 거의 없지만 혜택이 큰 곳입니다. 막대는 구글 검색 관심도(이러닝=100)입니다.</p>
+ <div id="siteList"></div>
+</div></section>
+
+<section id="gems"><div class="w">
+ <h2>지금 볼 만한데 조회수가 낮은 공지</h2>
+ <p class="lead">2026년 12월 17일 기준, 최근 공지 중 학생 혜택이 있는데 조회수가 학사공지 평균에 못 미치는 글입니다. 마감일은 원문에서 꼭 확인하세요.</p>
+ <div class="gems" id="gemList"></div>
+</div></section>
+
+<section id="charts"><div class="w">
+ <h2>트래픽 분석: 학생들은 학사 시스템에 몰리고, 혜택 게시판은 덜 본다</h2>
+ <p class="lead">남의 사이트 방문자 수는 볼 수 없어서, 공개된 두 가지 지표로 대신했습니다. 구글 트렌드 검색 관심도와 한밭대 게시판에 공개된 조회수입니다.</p>
+ <div class="grid2">
+  <div class="panel">
+   <h3>‘한밭대’ 검색 관심도, 최근 12개월 (주 단위)</h3>
+   <p class="note">가장 높은 주=100. 개강·수강정정 주간에 정점을 찍습니다.</p>
+   <div class="lw"><svg id="line" role="img" aria-label="한밭대 주간 검색 관심도 선 그래프"></svg><div class="tip" id="tip"></div></div>
+  </div>
+  <div class="panel">
+   <h3>분야별 공지 조회수 중간값 (최근 90일)</h3>
+   <p class="note">본교 게시판 글 제목을 분야로 나눠 셌습니다. 괄호는 글 수.</p>
+   <div id="cat"></div>
+  </div>
+  <div class="panel">
+   <h3>어느 기관이 공지를 많이 올리나 (최근 90일 공지사항)</h3>
+   <p class="note">공지를 많이 올리는 기관일수록 따로 사이트를 챙겨 볼 가치가 큽니다.</p>
+   <div id="office"></div>
+  </div>
+  <div class="panel">
+   <h3>게시판별 최근 90일 글 수</h3>
+   <p class="note">0건인 게시판은 사실상 쉬는 곳입니다.</p>
+   <div id="boardN"></div>
+  </div>
+  <div class="panel">
+   <h3>게시판별 조회수 중간값 (최근 90일 글)</h3>
+   <p class="note">글이 없는 게시판은 뺐습니다.</p>
+   <div id="boardV"></div>
+  </div>
+ </div>
+ <h3 style="margin:32px 0 8px;font-size:17px">올해 가장 많이 본 공지</h3>
+ <div class="scroll"><table>
+  <thead><tr><th>공지</th><th>게시판</th><th>날짜</th><th style="text-align:right">조회수</th></tr></thead>
+  <tbody id="topT"></tbody>
+ </table></div>
+ <p class="note">참고: 2023년부터 고정된 ‘학생메일 생성 안내(구글·MS 계정)’는 누적 조회수 162,752로 학교 전체 공지 중 가장 많이 읽혔습니다.</p>
+</div></section>
+
+<section id="all"><div class="w">
+ <h2>세부 메뉴 전체 (167곳)</h2>
+ <p class="lead">큰 사이트 안의 세부 메뉴, 게시판, 학과 홈페이지까지 모두 찾아갈 수 있게 모았습니다.</p>
+ <div class="find">
+  <input id="q" type="search" placeholder="예: 장학, 기숙사, 산업경영, 토익" aria-label="사이트 검색">
+  <div class="chips" id="chips"></div>
+ </div>
+ <p id="empty">찾는 사이트가 없습니다. 다른 말로 검색해 보세요.</p>
+ <div class="dir" id="dir"></div>
+</div></section>
+
+<section id="limits"><div class="w">
+ <h2>이 데이터로 알 수 있는 것과 없는 것</h2>
+ <div class="limits"><ul>
+  <li><b>실제 방문자 수가 아닙니다.</b> 각 사이트의 방문자 통계는 학교 관리자만 볼 수 있습니다. 여기서는 공개된 구글 검색 관심도와 게시판 조회수로 ‘얼마나 찾고 읽는지’를 추정했습니다.</li>
+  <li><b>큰 사이트 목록은</b> 본교 홈페이지·전체메뉴·대학조직·교육혁신본부 페이지의 링크와 최근 공지 약 800건 본문에 나온 주소를 모아 추렸습니다. 교직원 전용 사이트는 뺐습니다.</li>
+  <li><b>구글 트렌드는 상대값입니다.</b> 1위를 100으로 놓은 비율이고, 검색량이 적은 말(예: 한밭대 장학금)은 0으로 나옵니다. 앱이나 즐겨찾기로 바로 들어가는 사람은 잡히지 않습니다. 네이버 검색은 포함되지 않습니다.</li>
+  <li><b>게시판 조회수는 누적값입니다.</b> 오래된 글일수록 높게 나옵니다. 그래서 최근 90일 글만 비교했습니다.</li>
+  <li><b>분야 구분은 제목 낱말로 나눴습니다.</b> 한 글이 두 분야에 들어갈 수 있습니다.</li>
+  <li>수집일: 2026년 12월 17~19일. 학교 사이트 주소가 바뀌면 링크가 깨질 수 있습니다.</li>
+ </ul></div>
+</div></section>
+
+<footer><div class="w">출처: 국립한밭대학교 홈페이지(전체메뉴, 대학조직, 공지사항·학사공지·장학공지 등 11개 게시판), Google 트렌드(대한민국, 2021.12~2026.12). 학생 개인이 만든 비공식 안내 페이지입니다.</div></footer>
+
+<script>
+{
+const H='https://www.hanbat.ac.kr';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('ko-KR');
+
+// 1. 사이트별 검색 관심도 (Google Trends, 5y avg, 이러닝=100)
+const tr=[['이러닝 (이클래스)',100],['통합학사',73],['이클래스',24],['수강신청',23],['기숙사',5],['입학처',4],['도서관',3],['일자리본부',0.6],['학식',0.6],['H-UP',0],['H-CAN',0],['현장실습',0],['미래창의인재교육원',0],['교수학습센터',0],['국제교류',0],['창업지원단',0]];
+document.getElementById('hero').innerHTML=tr.map(([k,v])=>`<div class="hrow${v>=20?'':' dim'}" title="한밭대 ${esc(k)}: ${v}"><span>${esc(k)}</span><i style="width:${Math.max(v,.6)}%"></i><em>${v}</em></div>`).join('');
+
+// 2. 큰 사이트
+const G=[
+['매일 쓰는 학습·학사',[
+ ['대표 홈페이지','https://www.hanbat.ac.kr/','공지사항, 학사일정, 장학공지, 학식 메뉴, 학과 홈페이지가 모두 여기 안에 있음',null,'core'],
+ ['이클래스 (이러닝·LMS)','https://eclass.hanbat.ac.kr/','강의자료, 과제 제출, 온라인 강의, 퀴즈',100,'core'],
+ ['통합학사정보시스템','https://my.hanbat.ac.kr/','성적 조회, 휴학·복학, 증명서, 장학 신청, 졸업요건 확인. 2단계 인증 의무',73,'core'],
+ ['수강신청','https://sugang.hanbat.ac.kr/','수강신청, 수강정정. 학기마다 조회수 1위 공지',23,'core'],
+ ['도서관','https://lib.hanbat.ac.kr/','좌석 예약, 대출, 학술DB·논문 검색, 전자책',3],
+]],
+['알면 득 보는 진로·경력 (검색은 거의 0)',[
+ ['H-UP 학생 종합경력관리','https://hup.hanbat.ac.kr/','진로설계, 상담·심리검사 신청, 비교과 활동 기록, e-포트폴리오, AI 자기소개서',0,'gold','e-포트폴리오 경진대회'],
+ ['H-CAN 진로·취업 프로그램','https://hcan.hanbat.ac.kr/','진로·취업 비교과 프로그램 신청, 참여 이력',0,'gold','비교과 신청 창구'],
+ ['미래창의인재교육원 (현장실습)','https://iace.hanbat.ac.kr/kr/','기업 현장실습 신청(학점 인정, 실습 지원금), 겨울학기 현장실습',0,'gold','현장실습 지원금'],
+ ['대학일자리본부','http://job.hanbat.ac.kr/','채용정보, 모의토익, AI 자소서·면접 클리닉, 직무 부트캠프',0.6,'gold','무료 직무교육'],
+ ['교육성과센터 (역량진단)','https://heqm.hanbat.ac.kr/','핵심역량·직업역량 진단, 교육 프로그램 신청',null,'gold','역량진단 결과표'],
+ ['교수학습센터','https://ctl.hanbat.ac.kr/','학습법 특강, 튜터링, 학습공동체(학습동아리) 지원',0,'gold','학습동아리 지원'],
+ ['공학교육혁신센터','http://icee.hanbat.ac.kr/','캡스톤디자인 과제 지원금, 공학 캠프·대회(상금)',null,'gold','캡스톤 지원금'],
+ ['창업지원단','https://startup.hanbat.ac.kr/','창업 동아리, 창업 경진대회, 창업 공간 지원',0],
+]],
+['생활·복지',[
+ ['학생생활관 (기숙사)','http://dorm.hanbat.ac.kr/','입사 신청, 생활관 공지',5],
+ ['국제교류원','http://ahak.hanbat.ac.kr/','교환학생, 해외 연수, 외국인 유학생 지원',0],
+ ['사회봉사지원센터','http://hbnucssc.hanbat.ac.kr/','봉사활동 프로그램, 봉사 시간 확인',null],
+ ['학생 메일 (구글·MS 계정)','https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000050/view.do?nttId=B000000106171El3nG2q&mno=sub07_01','학교 구글·MS 계정 만들기. 학교 공지 중 누적 조회 1위(16만 회)',0],
+]],
+['입학·산학·연구',[
+ ['입학처','http://admission.hanbat.ac.kr/','수시·정시·편입 모집요강, 합격자 발표',4],
+ ['ANCHOR(앵커) 사업단','https://linc.hanbat.ac.kr/','기업 탐방, 자격증 교육(AICE 등). 최근 90일 공지 44건으로 학생과 다음으로 많음',null],
+ ['산학협력단','https://iucf.hanbat.ac.kr/','연구 과제, 산학협력 공지',null],
+ ['드론융합기술센터','https://drone.hanbat.ac.kr/','드론 교육·자격 과정',null],
+ ['연구홍보포털','https://research.hanbat.ac.kr/ko','교수 연구 성과, 연구실 찾기',null],
+]],
+];
+const nSites=G.reduce((s,g)=>s+g[1].length,0);document.getElementById('k0').textContent=nSites;
+document.getElementById('siteList').innerHTML=G.map(([g,a])=>`<div class="sg"><h3>${esc(g)}</h3><div class="sites">${a.map(([n,u,d,v,c,hot])=>`<a class="site ${c||''}" href="${u}"><small>${esc(u.replace(/^https?:\/\//,'').split('/')[0])}</small><b>${esc(n)}</b><span class="d">${esc(d)}</span>${hot?`<span class="hot">${esc(hot)}</span>`:''}<span class="m">${v==null?'검색 비교 안 함':`<i style="width:${Math.max(v,.6)}%"></i>검색 ${v}`}</span></a>`).join('')}</div></div>`).join('');
+
+// 3. 놓치기 쉬운 혜택
+const P=id=>`${H}/prog/bbsArticle/BBSMSTR_000000000050/view.do?nttId=${id}&mno=sub07_01`;
+const S=id=>`${H}/prog/bbsArticle/BBSMSTR_000000001261/view.do?nttId=${id}`;
+const gems=[
+ ['교육','대학일자리본부','12.17','의약품·식품산업 필수 품질분석 기술 전문가 교육 과정 참여자 모집 (~12.29)',83,P('B000000173001Nw7kM4y')],
+ ['장학','학생과','11.18','2027학년도 1학기 국가장학금 1차 신청 안내',342,S('B000000172137Hr3vH2k')],
+ ['장학','학생과','11.24','2027년 학자금 지원구간 산정체계 개편 안내',153,S('B000000172297Oq9yD2l')],
+ ['대회','공학교육혁신센터','12.16','다다다 캡스톤디자인 캠프 참가학생 모집 (AI 콘텐츠 제작, 총 상금 320만원)',190,P('B000000172951Tq3gX6m')],
+ ['교육','교육혁신본부','12.16','한밭 도전학기제 참여자 모집 (1.13~1.15)',234,P('B000000172935Qx3aU3n')],
+ ['취업','대학일자리본부','12.14','코멘토 온라인 현직자 직무부트캠프, 전액 무료',374,P('B000000172857Bm8wJ9x')],
+ ['교육','학생과','12.07','Apple 디벨로퍼 아카데미 6기 모집 (포항공대)',227,P('B000000172642El0rH9p')],
+ ['대외활동','학생과','12.07','대전 서구 청년네트워크 8기 모집',375,P('B000000172645Il7rZ0e')],
+ ['교육','앵커사업단','12.16','AICE 자격증 취득 교육과정 동계 수강생 모집',281,P('B000000172961Co6uY2v')],
+];
+document.getElementById('gemList').innerHTML=gems.map(([t,w,d,ti,v,u])=>`<a class="gem" href="${u}"><small><span class="tag">${esc(t)}</span>${esc(w)} · ${esc(d)}</small><b>${esc(ti)}</b><span class="v">조회 ${fmt(v)}회</span></a>`).join('');
+
+// 4. 차트들
+const bars=(el,rows,max,cls='')=>{document.getElementById(el).innerHTML=rows.map(([k,v,extra])=>`<div class="row ${cls}" title="${esc(k)}: ${fmt(v)}${extra?' '+esc(extra):''}"><span>${esc(k)}</span><i style="width:${Math.max(v/max*100,v?1:0)}%"></i><em>${fmt(v)}</em></div>`).join('')};
+const cat=[['취업·현장실습',566,'(67건)'],['학사',564,'(47건)'],['대회·공모전',384,'(101건)'],['글로벌',376,'(25건)'],['교육·특강',336,'(97건)'],['건강·상담',336,'(12건)'],['봉사·대외활동',331,'(28건)'],['장학',278,'(32건)']];
+document.getElementById('cat').innerHTML=cat.map(([k,v,n])=>`<div class="row" title="${k} ${n}: 중간값 ${v}회"><span>${k} <small class="note">${n}</small></span><i style="width:${v/566*100}%"></i><em>${v}</em></div>`).join('');
+bars('office',[['학생과',124],['앵커(ANCHOR) 사업단',44],['산학협력단',23],['대학일자리본부',17],['총무과',14],['교수학습센터',12],['창의혁신메이커센터',10],['도서관',10],['공학교육혁신센터',9],['국제교류원',9]],124);
+bars('boardN',[['공지사항',344],['학사공지',35],['장학공지',26],['자유게시판',17],['분실/습득',6],['상담센터 공지',4],['아르바이트',3],['정보광장',1],['행사안내',0,'(마지막 글 9.2)'],['온라인장터',0,'(마지막 글 8.18)'],['카풀해요',0,'(마지막 글 2023.9)']],344);
+bars('boardV',[['학사공지',694],['공지사항',387],['상담센터 공지',228],['장학공지',192],['아르바이트',64],['분실/습득',34],['정보광장',28],['자유게시판',17]],694,'q');
+
+const top=[['2026학년도 2학기 전임교원 공개채용 (교수 채용, 외부 방문 포함)','공지사항','9.21',24521],['2026학년도 2학기 수강신청 안내','학사공지','7.20',24295],['2026학년도 1학기 수강신청 안내','학사공지','1.21',19854],['2026학년도 1학기 등록금 납부 안내','학사공지','1.22',14867],['2026학년도 2학기 등록금 납부 안내','학사공지','7.24',13417],['제17회 대학생 토론대회 개최','공지사항','9.30',6531],['생성형 AI(LLM) 서비스 오픈 안내','공지사항','9.1',2562],['겨울학기 현장실습 신청 안내','공지사항','11.24',2518],['2학기 국가근로장학금 희망근로지 신청','장학공지','8.13',2207],['2학기 교내장학금 신청 안내','장학공지','7.23',2098]];
+document.getElementById('topT').innerHTML=top.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="n">${fmt(r[3])}</td></tr>`).join('');
+
+// 12개월 선 그래프
+const wk=[['25.12.14',88],['12.21',84],['12.28',40],['1.4',35],['1.11',27],['1.18',30],['1.25',61],['2.1',69],['2.8',35],['2.15',27],['2.22',60],['3.1',88],['3.8',66],['3.15',60],['3.22',57],['3.29',50],['4.5',54],['4.12',53],['4.19',50],['4.26',45],['5.3',42],['5.10',48],['5.17',49],['5.24',45],['5.31',48],['6.7',52],['6.14',44],['6.21',46],['6.28',29],['7.5',25],['7.12',21],['7.19',33],['7.26',48],['8.2',57],['8.9',23],['8.16',41],['8.23',42],['8.30',72],['9.6',100],['9.13',43],['9.20',35],['9.27',52],['10.4',48],['10.11',58],['10.18',58],['10.25',59],['11.1',65],['11.8',57],['11.15',57],['11.22',52],['11.29',55],['12.6',51],['12.13',52]];
+const svg=document.getElementById('line'),tip=document.getElementById('tip');
+const draw=()=>{const W=svg.clientWidth,Hh=240,l=30,r=10,t=14,b=26;const x=i=>l+i*(W-l-r)/(wk.length-1),y=v=>t+(100-v)*(Hh-t-b)/100;
+ let g='';[0,50,100].forEach(v=>g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`);
+ const marks=[[0,'2025.12'],[11,'3월'],[24,'6월'],[37,'9월'],[50,'12월']];marks.forEach(([i,s])=>g+=`<text x="${x(i)}" y="${Hh-6}" text-anchor="middle">${s}</text>`);
+ g+=`<path d="${wk.map((d,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(d[1]).toFixed(1)).join('')}" fill="none" stroke="var(--bar)" stroke-width="2" stroke-linejoin="round"/>`;
+ g+=`<circle cx="${x(38)}" cy="${y(100)}" r="4" fill="var(--bar)"/><text x="${x(38)-8}" y="${y(100)+4}" text-anchor="end" style="fill:var(--ink)">2학기 개강 주 100</text>`;
+ g+=`<circle cx="${x(11)}" cy="${y(88)}" r="4" fill="var(--bar)"/><text x="${x(11)}" y="${y(88)-9}" text-anchor="middle" style="fill:var(--ink)">1학기 개강 88</text>`;
+ g+=`<line id="xh" y1="${t}" y2="${Hh-b}" stroke="var(--mute)" stroke-dasharray="3 3" style="display:none"/><rect x="${l}" y="0" width="${W-l-r}" height="${Hh}" fill="transparent" id="hit"/>`;
+ svg.innerHTML=g;
+ const hit=svg.querySelector('#hit'),xh=svg.querySelector('#xh');
+ hit.addEventListener('pointermove',e=>{const bx=svg.getBoundingClientRect();const i=Math.max(0,Math.min(wk.length-1,Math.round((e.clientX-bx.left-l)/((W-l-r)/(wk.length-1)))));xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.style.display='';tip.style.display='block';tip.textContent=`${wk[i][0]} 주: ${wk[i][1]}`;tip.style.left=Math.min(x(i)+8,W-120)+'px';tip.style.top=(y(wk[i][1])-34)+'px'});
+ hit.addEventListener('pointerleave',()=>{xh.style.display='none';tip.style.display='none'});
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+// 5. 전체 사이트 디렉터리
+const D={
+'학습·학사':[['이클래스 (이러닝)','https://eclass.hanbat.ac.kr/'],['통합학사정보시스템','https://my.hanbat.ac.kr/'],['수강신청','https://sugang.hanbat.ac.kr/'],['학사일정','/prog/schafsSchdul/kor/sub05_0201/A/scheduleList.do'],['학사공지','/bbs/BBSMSTR_000000000042/list.do?mno=sub05_01'],['학사종합안내','/kor/sub05_0301.do'],['수업 및 수강','/kor/sub05_030301.do'],['성적','/kor/sub05_030401.do'],['학적 (휴학·복학)','/kor/sub05_030501.do'],['졸업','/kor/sub05_0306.do'],['제증명 발급','/kor/sub05_08.do'],['학사서식','/bbs/BBSMSTR_000000000043/list.do?mno=sub05_05'],['학사상담','/bbs/BBSMSTR_000000000044/list.do?mno=sub05_0601'],['대학규정','/prog/schoolRegltn/kor/sub05_04/all/list.do'],['도서관','https://lib.hanbat.ac.kr/'],['교수학습센터','https://ctl.hanbat.ac.kr/'],['교육성과센터','https://goodedu.hanbat.ac.kr/'],['교육혁신본부','/eduinno/index.do'],['공학교육혁신센터','http://icee.hanbat.ac.kr/'],['스마트 학사·IT 서비스','/kor/sub06_080101.do'],['온라인 오리엔테이션','/kor/sub07_11.do'],['HANBAT 사용설명서','/kor/sub07_06.do']],
+'장학·등록금':[['장학금 안내','/kor/sub05_090101.do'],['장학공지','/bbs/BBSMSTR_000000001261/list.do'],['장학상담','/bbs/BBSMSTR_000000000045/list.do'],['등록금','/kor/sub05_0701.do'],['등록금 분할납부','/kor/sub05_0702.do'],['등록금 반환','/kor/sub05_0703.do'],['등록금 FAQ','/bbs/BBSMSTR_000000000047/list.do?mno=sub05_0704']],
+'진로·취업':[['H-CAN (진로·취업 프로그램)','https://hcan.hanbat.ac.kr/'],['대학일자리본부','http://job.hanbat.ac.kr/'],['채용정보','http://job.hanbat.ac.kr/01jobs/HB_01_01.asp'],['진로·취업 원스톱 서비스','/kor/sub06_14.do'],['미래창의인재교육원 (현장실습)','https://iace.hanbat.ac.kr/kr/'],['청년 고용 상담 (고용24)','https://www.work.go.kr/jobyoung/'],['아르바이트 게시판','/bbs/BBSMSTR_000000000065/list.do?mno=sub07_1002'],['HRD센터','https://hanbathrd.kr/']],
+'생활·복지':[['학생생활관 (기숙사)','http://dorm.hanbat.ac.kr/'],['금주의 식단','/prog/carteGuidance/kor/sub06_030301/C1/calendar.do'],['학생복지','/kor/sub06_030101.do'],['보건진료소','/kor/sub06_0302.do'],['학생생활공간','/kor/sub06_030401.do'],['통학정보','/kor/sub06_0201.do'],['임차버스','/kor/sub06_0202.do'],['차량·개인형 이동장치','/kor/sub06_180201.do'],['학생증 발급','/kor/sub06_16.do'],['국제학생증 발급','/kor/sub06_09.do'],['모바일 출입관리 앱','/kor/sub06_0802.do'],['시설 원스톱서비스','/kor/sub06_1501.do'],['시설이용안내','/cns/'],['동아리','/hbnuclub/index.do'],['학회연합회','/kor/sub06_0103.do'],['사회봉사지원센터','http://hbnucssc.hanbat.ac.kr/'],['병무정보','/kor/sub06_110101.do'],['학군사관 (ROTC)','/kor/sub06_1701.do'],['분실/습득물','/bbs/BBSMSTR_000000000066/list.do?mno=sub07_1003'],['자유게시판','/bbs/BBSMSTR_000000000069/list.do?mno=sub07_1006'],['온라인장터','/bbs/BBSMSTR_000000000067/list.do?mno=sub07_1004'],['카풀해요','/bbs/BBSMSTR_000000000068/list.do?mno=sub07_1005'],['정보광장','/bbs/BBSMSTR_000000000064/list.do?mno=sub07_1001']],
+'상담·인권':[['학생상담센터','/kor/sub06_0501.do'],['상담 신청','/kor/sub06_050301.do'],['마음건강 정보','/bbs/BBSMSTR_000000001183/list.do?mno=sub06_0507'],['인권센터','/kor/sub06_1901.do'],['장애학생지원센터','/kor/sub06_0601.do'],['총장님, 할말있어요','/kor/sub01_0203.do'],['갑질신고센터','/kor/sub01_101001.do'],['청렴센터','/kor/sub01_100701.do']],
+'공지·소식':[['공지사항 (한밭LIVE)','/bbs/BBSMSTR_000000000050/list.do?mno=sub07_01'],['행사안내','/bbs/BBSMSTR_000000000051/list.do?mno=sub07_03'],['HANBAT 뉴스','/bbs/BBSMSTR_000000000052/list.do?mno=sub07_0401'],['대학신문방송국','/news/'],['뉴스레터','/prog/eBook/E01/kor/sub07_0701/list.do'],['한밭SNS 모음','/kor/sub07_0801.do'],['유튜브','https://www.youtube.com/channel/UCuQ2edXRdTPty5ETkg6cQBA'],['인스타그램','https://www.instagram.com/hanbat_national_univ/'],['네이버 블로그','https://blog.naver.com/hanbat_national_univ'],['페이스북','https://www.facebook.com/hanbatnationaluniv/']],
+'국제교류':[['학생국제교류','/global/'],['국제교류원','http://ahak.hanbat.ac.kr/'],['국제학부','/inst/'],['국내외 대학교 정보','/prog/domesticCollege/kor/sub06_1201/list.do'],['English','/eng/'],['中文','/chn/']],
+'창업·산학·연구':[['창업지원단','https://startup.hanbat.ac.kr/'],['창업보육센터','http://bi.hanbat.ac.kr/'],['ANCHOR(앵커) 사업단','https://linc.hanbat.ac.kr/'],['산학협력단','https://iucf.hanbat.ac.kr/'],['중소기업산학협력센터','https://sanhakrnd.hanbat.ac.kr/'],['국립대학육성사업단','https://knu39.or.kr/'],['공동실험실습관','https://centlab.hanbat.ac.kr/'],['연구홍보포털','https://research.hanbat.ac.kr/ko'],['연구비관리시스템','https://rnd.hanbat.ac.kr/'],['연구실안전관리시스템','http://safety.hanbat.ac.kr/'],['화학소재상용화지역혁신센터','https://ric.hanbat.ac.kr/']],
+'입학·학교 안내':[['본교 홈페이지','/kor/'],['전체메뉴 (사이트맵)','/kor/sitemap.do'],['입학안내','http://admission.hanbat.ac.kr/'],['평생교육원','/lec/'],['오시는 길','/kor/sub01_0801.do'],['3D 캠퍼스투어','/cyber/tour/'],['대학조직·직원검색','/kor/sub01_0401.do'],['대학통계','/prog/dataDetail/STAT/view.do?kind=&detailNo=132'],['정보공개','/kor/sub01_100101.do'],['발전기금','/fund/'],['교수회','/faculty/']],
+'공과대학':[['공과대학','/technical/index.do'],['기계공학과','/me/'],['기계소재융합시스템공학과','/mmcs/'],['산업경영공학과','/ime/'],['건축설비시스템공학과','/bse/'],['신소재공학과','/advance/'],['창의융합학과','/creative/'],['화학생명공학과','/chemical/'],['우주국방첨단융합학과','/asdc/'],['산학융합학부','/iudt/'],['융합기술학과 (계약)','/contech/'],['스마트시스템경영공학과 (계약)','/ssme/']],
+'정보기술대학·AI융합대학':[['정보기술대학','/it/index.do'],['반도체시스템공학과','/scse/'],['응용소프트웨어학과','/itsystem/'],['전기공학과','/electrical/'],['전기시스템공학과','/elesys/'],['전자공학과','/electro/'],['AI융합대학','/AI/'],['모바일융합공학과','/mobile/'],['빅데이터헬스케어융합학과','/bigcare/'],['인공지능소프트웨어공학과','/aisw/'],['정보통신공학과','/infocomm/'],['지능미디어공학과','/imedia/'],['컴퓨터공학과','/computer/']],
+'건설환경디자인대학':[['건설환경디자인대학','/ced/index.do'],['건설환경공학과','/cien/'],['건축공학과','/archi/'],['건축학과 (5년제)','/arch/'],['도시공학과','/urban/'],['산업디자인학과','/idesign/'],['생활디자인학과','/cdesign/'],['시각·영상디자인학과','/vdesign/'],['융합건설시스템학과','/ccs/'],['통합물관리학과 (계약)','/diwm/']],
+'인문사회·경상대학':[['인문사회대학','/human/index.do'],['공공행정학과','/public/'],['영어영문학과','/english/'],['일본어과','/japanese/'],['중국어과','/chinese/'],['경상대학','/ordinary/index.do'],['경제학과','/economics/'],['융합경영학과','/biz/'],['창업경영학과','/sebm/'],['회계세무부동산학과','/atr/'],['회계세무학과','/acct/'],['협동조합금융학과 (계약)','/ecocu/']],
+'융합자율·교양':[['융합자율대학','/conver/'],['자율전공학부','/undec/'],['공학건설학부','/eced/'],['정보기술학부','/infotech/'],['인문사회경상학부','/hssbe/'],['융합다전공학부','/mustu/'],['노마드 칼리지','/nomad/'],['기초과학부','/sciences/'],['인문교양학부','/liberalarts/'],['스포츠건강과학과','/sports/']],
+'대학원':[['일반대학원','/postgraduate/index.do'],['소프트웨어융합대학원','/gsic/index.do'],['산업대학원','/industry/index.do'],['창업경영대학원','/technomba/index.do']]
+};
+const groups=['전체',...Object.keys(D)];let cur='전체';
+const chips=document.getElementById('chips');
+chips.innerHTML=['전체','학습·학사','장학·등록금','진로·취업','생활·복지','상담·인권','학과·대학원'].map(g=>`<button type="button" data-g="${g}" aria-pressed="${g==='전체'}">${g}</button>`).join('');
+const isDept=g=>/대학|교양|대학원/.test(g)&&g!=='입학·학교 안내';
+const host=u=>{const h=u.startsWith('/')?'hanbat.ac.kr':u.replace(/^https?:\/\//,'').split('/')[0].replace(/^www\./,'');return h};
+const render=()=>{const q=document.getElementById('q').value.trim().toLowerCase();let n=0;
+ const html=Object.entries(D).filter(([g])=>cur==='전체'||g===cur||(cur==='학과·대학원'&&isDept(g))).map(([g,a])=>{const f=a.filter(([k,u])=>!q||k.toLowerCase().includes(q)||g.includes(q)||u.toLowerCase().includes(q));n+=f.length;return f.length?`<div class="grp"><h3>${esc(g)}</h3>${f.map(([k,u])=>`<a href="${esc(u.startsWith('/')?H+u:u)}"><b>${esc(k)}</b><span>${esc(host(u))}</span></a>`).join('')}</div>`:''}).join('');
+ document.getElementById('dir').innerHTML=html;document.getElementById('empty').style.display=n?'none':'block'};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+document.getElementById('q').addEventListener('input',render);
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
