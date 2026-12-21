@@ -21,17 +21,18 @@ const CATS = {
   '취업·현장실습': /취업|채용|현장실습|인턴|일자리|직무|기업/,
   '대회·공모전': /대회|공모|경진|챌린지|해커톤|상금/,
   '교육·특강': /교육|특강|강좌|캠프|아카데미|프로그램|워크숍/,
-  '봉사·대외활동': /봉사|서포터즈|기자단|모니터|앰배서더|멘토/,
+  '봉사·대외활동': /봉사|서포터즈|기자단|모니터|앰배서더|멘토|지킴이|네트워크/,
   '학사': /수강|휴학|복학|졸업|성적|학적|등록금|강의평가|계절/,
   '건강·상담': /상담|심리|마음|건강|검진/,
   '글로벌': /교환|해외|어학|유학|글로벌|국제/,
 };
 const GEM = /장학|학자금|지원금|무료|상금|현장실습|부트캠프|캠프|교육과정|특강|아카데미|대회|공모|경진|모집|선발|신청/;
-const NOT_GEM = /교원|교수|직원|조교|채용 공고|공개채용|입찰|점검|사칭|마감\)|\(마감|결과 발표|수상작|선발결과/;
+const GEM_BOARDS = ['공지사항', '학사공지', '장학공지', '상담센터 공지'];
+const NOT_GEM = /재입학|전과|휴학|복학|입영|현역병|병역|교원|교수|직원|조교|채용 공고|공개채용|입찰|점검|사칭|마감\)|\(마감|결과 발표|수상작|선발결과/;
 
 const strip = (s) => s.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-  .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+  .replace(/&quot;/g, '"').replace(/&#0*39;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/\s+/g, ' ').trim();
 
 export function parseList(html) {
   const a = html.indexOf('<tbody'), b = html.indexOf('</tbody>');
@@ -105,10 +106,10 @@ export function summarize(byBoard, today = new Date()) {
   const top = [...new Map(year.map((r) => [r.title, r])).values()].slice(0, 10)
     .map((r) => [r.title, r.board, md(r.date), r.views]);
 
-  const tag = (t) => (Object.entries(CATS).find(([, re]) => re.test(t)) || ['기타'])[0];
+  const tag = (t) => (Object.entries(CATS).find(([, re]) => re.test(t)) || ['모집'])[0];
   const viewCap = Math.max(300, median(recent.filter((r) => r.board === '학사공지').map((r) => r.views)));
   const gems = [...new Map(all
-    .filter((r) => age(r.date) <= 21 && GEM.test(r.title) && !NOT_GEM.test(r.title) && r.views < viewCap)
+    .filter((r) => GEM_BOARDS.includes(r.board) && age(r.date) <= 21 && GEM.test(r.title) && !NOT_GEM.test(r.title) && r.views < viewCap)
     .map((r) => [r.title.replace(/\(재공지\)|\s+/g, ''), r])).values()]
     .sort((a, b) => b.date.localeCompare(a.date) || a.views - b.views)
     .slice(0, 9)
