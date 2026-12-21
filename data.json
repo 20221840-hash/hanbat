@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 09:39",
+ "updated": "2026-12-21 09:41",
  "cat": [
   [
    "학사",
@@ -29,7 +29,7 @@
   [
    "봉사·대외활동",
    392,
-   "(26건)"
+   "(28건)"
   ],
   [
    "교육·특강",
@@ -239,31 +239,15 @@
  ],
  "gems": [
   [
-   "기타",
-   "조**",
-   "12.21",
-   "[한밭대 인근·유성구 수통골] (주)영일이엔지 설계·견적 초안 입력 및 사무 보조 모집 (재택 병행·영어면접 가능)",
-   12,
-   "https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000065/view.do?nttId=B000000173069Zv0aP0y&mno=sub07_1002"
-  ],
-  [
-   "기타",
-   "학생과",
-   "12.19",
-   "[병무청] &#039;27년 1월(&#039;27년 4~6월 입영) 각 군 현역병 모집 일정 안내",
-   57,
-   "https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000050/view.do?nttId=B000000173056Nn6pJ0s&mno=sub07_01"
-  ],
-  [
    "봉사·대외활동",
    "학생과",
    "12.19",
-   "[강남청소년센터] 2027년 제6기 대학생서포터즈 &#039;포롱&#039; 신규 모집 안내",
+   "[강남청소년센터] 2027년 제6기 대학생서포터즈 '포롱' 신규 모집 안내",
    69,
    "https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000050/view.do?nttId=B000000173055Ue7wI4d&mno=sub07_01"
   ],
   [
-   "기타",
+   "봉사·대외활동",
    "학생과",
    "12.19",
    "[식품의약품안전처] 제14기 의약품안전지킴이 모집 안내",
@@ -271,31 +255,15 @@
    "https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000050/view.do?nttId=B000000173060Yo6gK2o&mno=sub07_01"
   ],
   [
-   "기타",
-   "학사지원과",
-   "12.18",
-   "2027학년도 제1학기 재입학 신청 안내",
-   228,
-   "https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000042/view.do?nttId=B000000173040Wn4tI1m&mno=sub05_01"
-  ],
-  [
-   "기타",
-   "학사지원과",
-   "12.18",
-   "2027학년도 제1학기 전과 신청 안내",
-   233,
-   "https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000042/view.do?nttId=B000000173039Te5gN8x&mno=sub05_01"
-  ],
-  [
    "취업·현장실습",
    "대학일자리본부",
    "12.17",
    "[대학일자리본부] 의약품·식품산업 필수 품질분석 기술 전문가 교육 과정 참여자 모집(~12.29./실습 경험이 필요한 학생 추천)",
-   326,
+   327,
    "https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000050/view.do?nttId=B000000173001Nw7kM4y&mno=sub07_01"
   ],
   [
-   "기타",
+   "모집",
    "교육혁신본부 교육기획실",
    "12.16",
    "2026년 H형 인재 양성을 위한 한밭 도전학기제 참여자 모집(1.13.~1.15.)",
@@ -309,6 +277,38 @@
    "[ANCHOR 사업단] 기업 재직자를 위한 「AICE 자격증 취득 교육과정」 동계 과정 수강생 모집",
    498,
    "https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000050/view.do?nttId=B000000172961Co6uY2v&mno=sub07_01"
+  ],
+  [
+   "교육·특강",
+   "앵커사업단",
+   "12.15",
+   "[앵커사업단] 우주산업 핵심인재 양성을 위한 CanSat 마스터 프로그램 신청 (~ 2027. 1. 5.화)",
+   362,
+   "https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000050/view.do?nttId=B000000172912Sx3yT5s&mno=sub07_01"
+  ],
+  [
+   "취업·현장실습",
+   "앵커사업단",
+   "12.15",
+   "(재공지)[앵커사업단] 2026 대전사랑멤버십 연계 우수기업(관) 탐방 2차, 3차 참가자 모집",
+   482,
+   "https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000050/view.do?nttId=B000000172933Bp5lF8e&mno=sub07_01"
+  ],
+  [
+   "교육·특강",
+   "앵커사업단",
+   "12.15",
+   "[앵커사업단] 플라즈마 표면처리 공정 실무 교육 및 ISO17024 기반 국제자격 취득 과정 모집 안내(~12.27.일)",
+   485,
+   "https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000050/view.do?nttId=B000000172911Cp4cK7i&mno=sub07_01"
+  ],
+  [
+   "대회·공모전",
+   "학생과",
+   "12.14",
+   "[영진사이버대학교] YCU숏폼 공모전 안내",
+   194,
+   "https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000050/view.do?nttId=B000000172869Rh9vB4h&mno=sub07_01"
   ]
  ],
  "total90": 333
