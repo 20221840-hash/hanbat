@@ -152,8 +152,9 @@ async function getCalendar(year) {
 export function parseNotice(html, title) {
   const term = (title.match(/제[12]학기|(?:여름|겨울) 계절학기/) || [''])[0].replace('제', '');
   const p2 = (n) => String(n).padStart(2, '0');
-  const re = /(?:개강 [전후] 수강철회|학생 ?신청|변경:) *[’'‘]?(\d{4}|\d{2})\. ?(\d{1,2})\. ?(\d{1,2})\. ?\([일월화수목금토]\) ?(\d{1,2}:\d{2}) ?~ ?(?:(\d{1,2})\. ?)?(\d{1,2})\. ?\([일월화수목금토]\) ?(\d{1,2}:\d{2})/g;
-  return [...strip(html).matchAll(re)].map(([, y, m1, d1, t1, m2, d2, t2]) => {
+  // 표와 글꼴 태그 때문에 띄어쓰기가 제각각이라 공백을 모두 지우고 찾는다
+  const re = /(?:개강[전후]수강철회|학생신청|변경:)[’'‘`]?(\d{4}|\d{2})\.(\d{1,2})\.(\d{1,2})\.?\([일월화수목금토]\)(\d{1,2}:\d{2})~(?:(?:[’'‘`]?(?:\d{4}|\d{2})\.)?(\d{1,2})\.)?(\d{1,2})\.?\([일월화수목금토]\)(\d{1,2}:\d{2})/g;
+  return [...strip(html).replace(/&[lr]squo;/g, '’').replace(/&sim;|∼|～/g, '~').replace(/\s+/g, '').matchAll(re)].map(([, y, m1, d1, t1, m2, d2, t2]) => {
     const y1 = +y < 100 ? 2000 + +y : +y, me = +(m2 || m1);
     const what = /학점중복취소/.test(title) ? '성적중복포기' : '수강철회';
     return [`${term} ${what}`, `${y1}-${p2(m1)}-${p2(d1)}T${t1.padStart(5, '0')}`, `${me < +m1 ? y1 + 1 : y1}-${p2(me)}-${p2(d2)}T${t2.padStart(5, '0')}`];
