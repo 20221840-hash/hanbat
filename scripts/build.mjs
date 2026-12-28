@@ -122,6 +122,67 @@ export function summarize(byBoard, today = new Date()) {
   return { cat, office, boardN, boardV, top, gems, total90: recent.filter((r) => r.board === '공지사항').length };
 }
 
+// 학사일정 목록에서 기간 한정 메뉴의 날짜를 뽑는다. 시각은 일정표에 없어서 수강 관련은 10:00 시작으로 둔다.
+export function parseCalendar(months) {
+  const out = { grade: [], drop: [], reg: [] };
+  for (const { code, bgnde, endde, subject } of (months || []).flatMap((m) => m.list || [])) {
+    if (code !== 'A' || !/^\d{4}-\d{2}-\d{2}/.test(bgnde || '')) continue;
+    const add = (k, label, from) => out[k].push([label, `${bgnde.slice(0, 10)}T${from}`, `${(endde || bgnde).slice(0, 10)}T23:59`]);
+    const term = (subject.match(/제[12]학기|(?:여름|겨울)계절학기/) || [''])[0].replace('제', '').replace('계절', ' 계절');
+    if (/성적열람/.test(subject)) add('grade', `${term} 성적`, '00:00');
+    else if (/예비수강신청/.test(subject)) add('reg', '예비수강', '10:00');
+    else if (/수강정정/.test(subject)) add('reg', '수강정정', '10:00');
+    else if (/수강신청 기간/.test(subject)) add('reg', '수강신청', '10:00');
+    else if (/수강취소 신청/.test(subject)) add('drop', `${term} 수강취소`, '10:00');
+  }
+  return out;
+}
+
+async function getCalendar(year) {
+  const r = await fetch(`${H}/prog/schafsSchdul/kor/sub05_0201/A/getScheduleList.do`, {
+    method: 'POST',
+    headers: { 'User-Agent': 'Mozilla/5.0 (student guide page builder)', 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+    body: `searchKeywordFrom=${year}&searchCondition2=A`,
+  });
+  if (!r.ok) throw new Error('status ' + r.status);
+  return r.json();
+}
+
+// 공지 본문에서 '학생 신청 ’26.7.7.(화) 10:00 ~ 7.14.(화) 23:59' 같은 기간을 뽑는다.
+export function parseNotice(html, title) {
+  const term = (title.match(/제[12]학기|(?:여름|겨울) 계절학기/) || [''])[0].replace('제', '');
+  const p2 = (n) => String(n).padStart(2, '0');
+  const re = /(?:개강 [전후] 수강철회|학생 ?신청|변경:) *[’'‘]?(\d{4}|\d{2})\. ?(\d{1,2})\. ?(\d{1,2})\. ?\([일월화수목금토]\) ?(\d{1,2}:\d{2}) ?~ ?(?:(\d{1,2})\. ?)?(\d{1,2})\. ?\([일월화수목금토]\) ?(\d{1,2}:\d{2})/g;
+  return [...strip(html).matchAll(re)].map(([, y, m1, d1, t1, m2, d2, t2]) => {
+    const y1 = +y < 100 ? 2000 + +y : +y, me = +(m2 || m1);
+    const what = /학점중복취소/.test(title) ? '성적중복포기' : '수강철회';
+    return [`${term} ${what}`, `${y1}-${p2(m1)}-${p2(d1)}T${t1.padStart(5, '0')}`, `${me < +m1 ? y1 + 1 : y1}-${p2(me)}-${p2(d2)}T${t2.padStart(5, '0')}`];
+  });
+}
+
+async function readTerms(rows, now) {
+  const terms = { grade: [], dup: [], drop: [], reg: [] };
+  const kst = new Date(now.getTime() + 9 * 36e5);
+  const year = kst.getUTCFullYear() - (kst.getUTCMonth() < 2 ? 1 : 0); // 학년도는 3월에 시작
+  for (const y of [year, year + 1]) {
+    try {
+      const c = parseCalendar(await getCalendar(y));
+      for (const k in c) terms[k].push(...c[k]);
+    } catch (e) { console.warn(y, '학사일정을 읽지 못함', e.message); }
+  }
+  const recent = [...new Map(rows.map((r) => [r.id, r])).values()]
+    .filter((r) => now - new Date(r.date) < 60 * 864e5 && /학점중복취소|수강철회|수강취소/.test(r.title));
+  for (const r of recent) {
+    try {
+      const k = /학점중복취소/.test(r.title) ? 'dup' : 'drop';
+      terms[k].push(...parseNotice(await get(`${H}/bbs/BBSMSTR_000000000042/view.do?nttId=${r.id}`), r.title));
+    } catch (e) { console.warn('공지를 읽지 못함', r.title, e.message); }
+  }
+  const today = kst.toISOString().slice(0, 10);
+  for (const k in terms) terms[k] = terms[k].filter((p) => p[2].slice(0, 10) >= today).sort((a, b) => a[1].localeCompare(b[1]));
+  return terms;
+}
+
 async function main() {
   const byBoard = {};
   for (const b of BOARDS) {
@@ -136,7 +197,7 @@ async function main() {
   if ((byBoard['공지사항'] || []).length < 50) throw new Error('too few rows; site layout may have changed');
   const now = new Date();
   const kst = new Date(now.getTime() + 9 * 36e5).toISOString().slice(0, 16).replace('T', ' ');
-  const data = { updated: kst, ...summarize(byBoard, now) };
+  const data = { updated: kst, ...summarize(byBoard, now), terms: await readTerms(byBoard['학사공지'], now) };
   await writeFile(new URL('../data.json', import.meta.url), JSON.stringify(data, null, 1) + '\n');
   console.log('ok', kst, data.gems.length, 'gems');
 }

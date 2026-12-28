@@ -40,6 +40,19 @@ main{padding:18px 0 8px}
 .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tile span{font-size:13px;line-height:1.3;font-weight:500;word-break:keep-all}
 .tile .dot{position:absolute;top:0;right:calc(50% - 36px);background:var(--acc);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:1px 6px;border:2px solid var(--card)}
+.nowbox{margin:0 0 22px}
+.nowbox h2{font-size:17px;margin:0 0 10px}
+.nows{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.now{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--card);border:2px solid var(--acc);text-decoration:none}
+.now:hover .ic{transform:translateY(-2px)}
+.now:focus-visible{outline:3px solid var(--bar)}
+.now .ic{flex:none}
+.now b{display:block;font-size:17px;line-height:1.35}
+.now em{display:block;font-style:normal;font-weight:700;font-size:14px;color:var(--acc)}
+.now small{display:block;font-size:13px;color:var(--mute);word-break:keep-all}
+.tile.off{cursor:not-allowed;color:var(--mute)}
+.tile.off .ic{background:light-dark(#c3cbd4,#3a4653);box-shadow:none;transform:none}
+.tile small{font-size:12px;line-height:1.3;color:var(--mute);word-break:keep-all}
 .tip{display:none;margin:-8px 0 18px;padding:12px 14px;border-radius:14px;background:var(--card);font-size:14px}
 .tip.on{display:block}.tip b{display:block;font-size:15px}.tip .go{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;font-weight:500}
 .legend{font-size:13px;color:var(--mute);margin:0 0 14px}
@@ -101,8 +114,9 @@ footer{color:var(--mute);font-size:12px;padding:8px 0 20px}
 
 <main class="w">
  <section class="view" id="v-home" aria-label="홈">
+  <div id="nowWrap" aria-live="polite"></div>
   <div id="tilesWrap"></div>
-  <p class="legend"><i>혜택</i>표시는 학생 대부분이 모르는데 지원금·교육·진단 같은 혜택이 있는 곳이에요. 아이콘을 누르면 바로 이동해요.</p>
+  <p class="legend"><i>혜택</i>표시는 학생 대부분이 모르는데 지원금·교육·진단 같은 혜택이 있는 곳이에요. 아이콘을 누르면 바로 이동해요. 회색 아이콘은 정해진 기간에만 열리고, 기간이 되면 맨 위에 나타나요. 정확한 시간은 학교 공지를 확인하세요.</p>
  </section>
 
  <section class="view" id="v-benefits" aria-label="혜택">
@@ -216,7 +230,45 @@ const G=[
  ['연구홍보포털','연구포털','https://research.hanbat.ac.kr/ko','교수 연구 성과, 연구실 찾기','paper'],
 ]],
 ];
-$('tilesWrap').innerHTML=G.map(([g,c,a])=>`<div class="grp"><h2>${esc(g)} <small>${a.length}곳</small></h2><div class="tiles">${a.map(([n,sn,u,d,ic,hot])=>`<a class="tile" href="${esc(u)}" title="${esc(n)}: ${esc(d)}"><div class="ic" style="background:${c}">${svg(ic)}</div>${hot?'<b class="dot">혜택</b>':''}<span>${esc(sn)}</span></a>`).join('')}</div></div>`).join('');
+// 정해진 기간에만 쓰는 메뉴: [구분, 이름, 주소, 들어가는 길, 아이콘]
+const T=[
+ ['grade','성적확인','https://my.hanbat.ac.kr/','통합학사 > 성적관리 > 당해학기성적. 이의신청도 이 기간에만 돼요','paper'],
+ ['dup','성적중복포기','https://my.hanbat.ac.kr/','통합학사 > 성적관리 > 성적중복포기','id'],
+ ['drop','수강취소','https://my.hanbat.ac.kr/','통합학사 > 수강관리 > 수강취소관리','gear'],
+ ['reg','수강신청','https://sugang.hanbat.ac.kr/','수강신청 사이트에서 신청','cart'],
+];
+// 기간: [이름, 시작, 끝] 한국 시간. data.json의 terms가 있으면 그 값을 쓴다 (학사일정·학사공지에서 매일 읽음)
+let terms={
+ grade:[['2학기 성적','2026-12-24T00:00','2026-12-30T23:59'],['겨울 계절학기 성적','2027-01-21T00:00','2027-01-25T23:59']],
+ dup:[],
+ drop:[['겨울 계절학기 수강철회','2026-12-23T10:00','2026-12-28T23:59']],
+ reg:[['예비수강','2027-01-27T10:00','2027-01-28T23:59'],['수강신청','2027-02-01T10:00','2027-02-05T23:59']],
+};
+const kst=t=>new Date(t+':00+09:00').getTime();
+const md=t=>`${+t.slice(5,7)}.${+t.slice(8,10)}`;
+const dow=t=>'일월화수목금토'[new Date(t.slice(0,10)+'T00:00:00Z').getUTCDay()];
+const day=ms=>Math.floor((ms+9*36e5)/864e5);
+const state=k=>{const n=Date.now(),a=terms[k]||[];
+ const on=a.filter(p=>kst(p[1])<=n&&n<kst(p[2])+6e4).sort((x,y)=>kst(y[2])-kst(x[2]))[0];
+ const next=a.filter(p=>kst(p[1])>n).sort((x,y)=>kst(x[1])-kst(y[1]))[0];
+ return{on,next}};
+const tile=(c,[n,sn,u,d,ic,hot])=>`<a class="tile" href="${esc(u)}" title="${esc(n)}: ${esc(d)}"><div class="ic" style="background:${c}">${svg(ic)}</div>${hot?'<b class="dot">혜택</b>':''}<span>${esc(sn)}</span></a>`;
+const termTile=([k,n,u,d,ic])=>{const{on,next}=state(k);
+ if(on)return`<a class="tile" href="${esc(u)}" title="${esc(d)}"><div class="ic" style="background:var(--c1)">${svg(ic)}</div><b class="dot">지금</b><span>${esc(n)}</span><small>${md(on[2])}까지</small></a>`;
+ return`<div class="tile off" role="link" aria-disabled="true" title="${next?esc(next[0])+' '+md(next[1])+'부터':'아직 일정이 공지되지 않았어요'}"><div class="ic">${svg(ic)}</div><span>${esc(n)}</span><small>${next?md(next[1])+' 열림':'일정 공지 전'}</small></div>`};
+let homeHtml='';
+const paintHome=()=>{
+ const now=T.map(t=>[t,state(t[0]).on]).filter(x=>x[1]).sort((a,b)=>kst(a[1][2])-kst(b[1][2]));
+ const box=now.length?`<section class="nowbox"><h2>지금 할 수 있어요</h2><div class="nows">${now.map(([[,n,u,d,ic],p])=>{const left=day(kst(p[2]))-day(Date.now());
+  return`<a class="now" href="${esc(u)}"><div class="ic" style="background:var(--acc)">${svg(ic)}</div><div><b>${esc(p[0].includes(n)?p[0]:n+' · '+p[0])}</b><em>${left?`${md(p[2])}(${dow(p[2])}) ${p[2].slice(11)}까지 · ${left}일 남음`:`오늘 ${p[2].slice(11)} 마감`}</em><small>${esc(d)}</small></div></a>`}).join('')}</div></section>`:'';
+ const grp=(g,n,h)=>`<div class="grp"><h2>${esc(g)} <small>${n}</small></h2><div class="tiles">${h}</div></div>`;
+ // 수강신청은 기간 메뉴 묶음에서 보여 준다
+ const tiles=G.map(([g,c,a],i)=>{const b=a.filter(x=>x[0]!=='수강신청');
+  return grp(g,b.length+'곳',b.map(x=>tile(c,x)).join(''))+(i?'':grp('정해진 기간에만 열려요','회색은 지금 닫힘',T.map(termTile).join('')))}).join('');
+ if(box+tiles===homeHtml)return;
+ homeHtml=box+tiles;$('nowWrap').innerHTML=box;$('tilesWrap').innerHTML=tiles;
+};
+paintHome();setInterval(paintHome,6e4);
 
 // 분석: 사이트별 구글 검색 관심도 (고정값)
 const tr=[['이러닝 (이클래스)',100],['통합학사',73],['이클래스',24],['수강신청',23],['기숙사',5],['입학처',4],['도서관',3],['일자리본부',0.6],['학식',0.6],['H-UP',0],['H-CAN',0],['현장실습',0],['미래창의인재교육원',0],['교수학습센터',0],['국제교류',0],['창업지원단',0]];
@@ -245,6 +297,7 @@ const paint=()=>{
 paint();
 fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.gems)return;
  ({gems,cat,office,boardN,boardV,top}=d);paint();
+ if(d.terms){for(const k in terms)if(d.terms[k]?.length)terms[k]=d.terms[k];paintHome()}
  $('upd').textContent='공지 자료 '+d.updated+' 기준 · 매일 자동 갱신';
 }).catch(()=>{});
 
